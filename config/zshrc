@@ -6,7 +6,7 @@ fi
 
 # Oh My Zsh
 export ZSH="$HOME/.oh-my-zsh"
-# Powerlevel10k ist optional (install-ohmyzsh+plugins.sh --p10k), sonst Standard-Theme
+# Powerlevel10k ist optional, ohne installiertes Theme gilt das Standard-Theme
 if [[ -d "${ZSH_CUSTOM:-$ZSH/custom}/themes/powerlevel10k" ]]; then
   ZSH_THEME="powerlevel10k/powerlevel10k"
 else
