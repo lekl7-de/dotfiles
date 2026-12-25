@@ -1,0 +1,11 @@
+{
+  "KPackageStructure": "KWin/Script",
+  "KPlugin": {
+    "Id": "fm-doubletap",
+    "Name": "Dateimanager Doppeldruck",
+    "Description": "Meta+E: ein Nemo mittig, zweimal gedrückt zwei Nemo nebeneinander",
+    "Version": "1.0"
+  },
+  "X-Plasma-API": "javascript",
+  "X-Plasma-MainScript": "code/main.js"
+}

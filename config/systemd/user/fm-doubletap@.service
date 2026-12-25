@@ -1,0 +1,9 @@
+[Unit]
+Description=Nemo-Fenster für fm-doubletap
+CollectMode=inactive-or-failed
+
+[Service]
+Type=exec
+ExecStart=/usr/bin/nemo %h
+# Läuft noch kein Nemo, wird dieser Prozess die Hauptinstanz und bleibt bestehen
+KillMode=process
