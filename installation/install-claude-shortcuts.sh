@@ -18,7 +18,6 @@
 # --------------------------------------------------
 set -euo pipefail
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 TMP_DIR="$(mktemp -d)"
 trap 'rm -rf "$TMP_DIR"' EXIT
 
@@ -54,12 +53,14 @@ install_file() {
   chmod "$mode" -- "$dest"
 }
 
-mkdir -p "$APP_DIR" "$ICON_DIR" "$ACTION_DIR" "$WORK_DIR"
+mkdir -p "$APP_DIR" "$ACTION_DIR" "$WORK_DIR"
 
 # --------------------------------------------------
 # Desktop-Eintrag
 # --------------------------------------------------
-install_file "$ICON_DIR/claude-code.svg" 644 < "$SCRIPT_DIR/claude-code.svg"
+# Eigenes Icon nutzen, falls lokal vorhanden - es liegt nicht im Repo
+ICON=utilities-terminal
+[[ -f "$ICON_DIR/claude-code.svg" ]] && ICON=claude-code
 
 install_file "$APP_DIR/claude-documents.desktop" 644 <<EOF
 [Desktop Entry]
@@ -67,7 +68,7 @@ Type=Application
 Name=Claude
 Comment=Claude Code im Ordner Documents starten
 Exec=gnome-terminal --working-directory=$WORK_DIR -- /usr/bin/bash -lc $CLAUDE
-Icon=claude-code
+Icon=$ICON
 Terminal=false
 Categories=Development;
 EOF
